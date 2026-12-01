@@ -1,8 +1,12 @@
 ---
 import { loadPortfolioContent } from '../lib/portfolioContent.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import EducationList from '../components/ui/EducationList.astro';
+import ContactIcon from '../components/ContactIcon.jsx';
 
 const { siteData, education, contactMethods } = await loadPortfolioContent();
+const [leadParagraph, ...paragraphs] = siteData.about.paragraphs;
 ---
 
 <SiteLayout
@@ -11,39 +15,29 @@ const { siteData, education, contactMethods } = await loadPortfolioContent();
   canonical="https://promsereyreaksa.dev/about/"
   currentPath="/about/"
 >
-  <section class="page-header shell split">
-    <div data-reveal>
-      <p class="eyebrow">About</p>
-      <h1 class="page-title">Builder first, detail-minded by default.</h1>
-      {siteData.about.paragraphs.map((paragraph) => (
-        <p class="page-lead">{paragraph}</p>
-      ))}
-    </div>
-    <figure class="profile-panel" data-reveal style="margin:0;">
-      <img
-        src="/profile-2-768.webp"
-        alt="Portrait of Prom Sereyreaksa"
-        loading="eager"
-        width="768"
-        height="960"
-        style="aspect-ratio:4/5;"
-      />
-      <figcaption class="profile-body">
-        <p style="margin:0;color:var(--muted);">
-          I care about how software behaves, how it reads, and how people move through it.
-        </p>
-      </figcaption>
+  <PageHead currentPath="/about/" path={[{ label: 'about' }]} title="Builder first, detail-minded by default." lead={leadParagraph} />
+
+  <section class="bp-col about-intro">
+    <figure class="bp-figure">
+      <div class="bp-figure__frame">
+        <img src="/profile-speaking.jpg" alt="Prom Sereyreaksa speaking with a microphone" width="640" height="640" loading="eager" />
+      </div>
+      <figcaption>FIG. A · 640 × 640</figcaption>
     </figure>
+    <div class="about-copy">
+      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="about-quote">I care about how software behaves, how it reads, and how people move through it.</p>
+    </div>
   </section>
 
-  <div class="shell divider"></div>
+  <div class="bp-hatch" aria-hidden="true"></div>
 
-  <section class="section shell split">
-    <div data-reveal>
-      <p class="eyebrow">Approach</p>
-      <h2 class="section-title">Good products feel obvious only after a lot of decisions.</h2>
+  <section class="bp-col">
+    <div class="bp-line-b">
+      <h2 class="bp-title">Approach</h2>
     </div>
-    <div class="story-block" data-reveal>
+    <div class="about-approach">
+      <p class="about-approach__lead">Good products feel obvious only after a lot of decisions.</p>
       <p>
         I enjoy projects where engineering, communication, and interface decisions need to work
         together. That usually means reducing noise, tightening the flow, and being honest about
@@ -61,78 +55,113 @@ const { siteData, education, contactMethods } = await loadPortfolioContent();
     </div>
   </section>
 
-  <div class="shell divider"></div>
+  <div class="bp-hatch" aria-hidden="true"></div>
 
-  <section class="section shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Education</p>
-      <h2 class="section-title">The formal track behind the work.</h2>
+  <section class="bp-col">
+    <div class="bp-line-b">
+      <h2 class="bp-title">Education</h2>
     </div>
-    <div class="card-grid">
-      {education.map((item) => (
-        <article class="editorial-card" data-reveal>
-          <div class="editorial-card-body">
-            <div class="meta-row">
-              <span>{item.years}</span>
-            </div>
-            <h3 style="margin-top:0.85rem;font-size:1.35rem;">{item.degree}</h3>
-            <p class="section-copy" style="margin-top:0.6rem;">{item.school}</p>
-          </div>
-        </article>
-      ))}
-    </div>
+    <EducationList items={education} />
   </section>
 
-  <div class="shell divider"></div>
+  <div class="bp-hatch" aria-hidden="true"></div>
 
-  <section class="section shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Links</p>
-      <h2 class="section-title">The usual places.</h2>
+  <section class="bp-col">
+    <div class="bp-line-b">
+      <h2 class="bp-title">Links</h2>
     </div>
-    <div class="link-list">
+    <div class="about-links">
       {contactMethods.map((method) => (
-        <a href={method.href} data-reveal>
-          <strong>{method.label}</strong>
-          <span>{method.value}</span>
+        <a class="bp-info__item" href={method.href}>
+          <span class="bp-icon-box"><ContactIcon name={method.icon} /></span>
+          <span class="about-links__label">{method.label}</span>
+          <span class="about-links__value">{method.value}</span>
         </a>
       ))}
     </div>
   </section>
 
   <style>
-    .story-block {
+    .about-intro {
       display: grid;
-      gap: 1rem;
-      color: var(--muted);
-      max-width: 42rem;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      align-items: start;
     }
 
-    .story-block p {
+    .about-intro .bp-figure {
+      border-right: 1px dashed var(--border);
+    }
+
+    .about-copy {
+      display: grid;
+      gap: 0.9rem;
+      padding: 1.5rem 1.25rem;
+      color: var(--heading);
+    }
+
+    .about-copy p {
       margin: 0;
     }
 
-    .link-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem 2rem;
+    .about-quote {
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--text);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
     }
 
-    .link-list a {
+    .about-approach {
       display: grid;
-      gap: 0.2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      text-decoration: none;
-    }
-
-    .link-list span {
+      gap: 0.9rem;
+      padding: 1.25rem;
       color: var(--muted);
     }
 
+    .about-approach p {
+      margin: 0;
+    }
+
+    .about-approach__lead {
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .about-links {
+      display: grid;
+      gap: 0.85rem;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .about-links a {
+      text-decoration: none;
+    }
+
+    .about-links__label {
+      width: 6rem;
+      flex: 0 0 auto;
+      color: var(--muted);
+    }
+
+    .about-links a:hover .about-links__value {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
     @media (max-width: 760px) {
-      .link-list {
-        grid-template-columns: 1fr;
+      .about-intro {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-intro .bp-figure {
+        max-width: 18rem;
+        border-right: 0;
+      }
+
+      .about-links__label {
+        display: none;
       }
     }
   </style>

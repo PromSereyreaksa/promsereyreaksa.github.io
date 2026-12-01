@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHead from '../../components/ui/PageHead.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('writing');
@@ -21,23 +22,27 @@ const post = entry.data;
   canonical={`https://promsereyreaksa.dev/writing/${post.slug}/`}
   currentPath="/writing/"
 >
-  <section class="page-header shell">
-    <div data-reveal>
-      <p class="eyebrow">{post.category}</p>
-      <h1 class="page-title">{post.title}</h1>
-      <p class="article-lead">{post.summary}</p>
-      <div class="meta-row" style="margin-top:1.2rem;">
-        <span>{post.date}</span>
-        <span>{post.readTime}</span>
-      </div>
-    </div>
-  </section>
+  <PageHead
+    currentPath="/writing/"
+    path={[{ label: 'writing', href: '/writing/' }, { label: post.slug }]}
+    title={post.title}
+    lead={post.summary}
+  >
+    <p class="post-meta">{post.date} · {post.category} · {post.readTime}</p>
+  </PageHead>
 
-  <div class="shell divider"></div>
-
-  <section class="section shell">
-    <article class="article-prose" data-reveal style="max-width:48rem;">
+  <section class="bp-col">
+    <article class="article-prose bp-prose">
       <Content />
     </article>
   </section>
+
+  <style>
+    .post-meta {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+  </style>
 </SiteLayout>
