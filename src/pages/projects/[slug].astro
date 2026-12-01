@@ -1,19 +1,24 @@
 ---
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { ArrowLeft, Github } from 'lucide-react';
+import PageHead from '../../components/ui/PageHead.astro';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react';
+import TechTags from '../../components/TechTags.jsx';
+import imageSizes from '../../data/project-images.json';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((entry) => ({
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((entry, index) => ({
     params: { slug: entry.data.slug },
-    props: { entry },
+    props: { entry, index, next: projects[(index + 1) % projects.length].data },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, index, next } = Astro.props;
 const { Content } = await render(entry);
 const project = entry.data;
+const figure = imageSizes[project.image];
+const pad = (n) => String(n).padStart(2, '0');
 ---
 
 <SiteLayout
@@ -22,65 +27,104 @@ const project = entry.data;
   canonical={`https://promsereyreaksa.dev/projects/${project.slug}/`}
   currentPath="/projects/"
 >
-  <section class="page-header shell">
-    <div data-reveal>
-      <p class="eyebrow">Case Study</p>
-      <h1 class="page-title">{project.title}</h1>
-      <p class="article-lead">{project.summary}</p>
-      <div class="inline-links">
-        <a class="button" href="/projects/">
-          <ArrowLeft size={16} aria-hidden="true" />
-          Back to projects
+  <PageHead
+    currentPath="/projects/"
+    path={[{ label: 'projects', href: '/projects/' }, { label: project.slug }]}
+    title={project.title}
+    lead={project.summary}
+  >
+    <div class="bp-buttons">
+      {project.link ? (
+        <a class="bp-button bp-button--solid" href={project.link} target="_blank" rel="noreferrer">
+          Live demo <ArrowUpRight aria-hidden="true" />
         </a>
-        {project.link ? (
-          <a class="button button--primary" href={project.link} target="_blank" rel="noreferrer">
-            Live Demo
-          </a>
-        ) : null}
-        {project.github ? (
-          <a class="button" href={project.github} target="_blank" rel="noreferrer">
-            <Github size={16} aria-hidden="true" />
-            GitHub
-          </a>
-        ) : null}
-        {project.secondaryLink ? (
-          <a class="button" href={project.secondaryLink} target="_blank" rel="noreferrer">
-            {project.secondaryLabel || 'Reference'}
-          </a>
-        ) : null}
-      </div>
+      ) : null}
+      {project.github ? (
+        <a class="bp-button" href={project.github} target="_blank" rel="noreferrer">
+          <Github aria-hidden="true" /> Source
+        </a>
+      ) : null}
+      {project.secondaryLink ? (
+        <a class="bp-button" href={project.secondaryLink} target="_blank" rel="noreferrer">
+          {project.secondaryLabel || 'Reference'}
+        </a>
+      ) : null}
     </div>
+  </PageHead>
+
+  <section class="bp-col">
+    <figure class="bp-figure">
+      <div class="bp-figure__frame">
+        <img
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          width={figure?.width ?? 1600}
+          height={figure?.height ?? 1000}
+          loading="eager"
+        />
+      </div>
+      <figcaption>
+        FIG. {pad(index + 1)} · {project.title}{figure ? ` · ${figure.width} × ${figure.height}` : ''}
+      </figcaption>
+    </figure>
   </section>
 
-  <section class="section shell" data-reveal>
-    <img
-      class="case-study-image"
-      src={project.image}
-      alt={`${project.title} screenshot`}
-      loading="eager"
-      width="1600"
-      height="1000"
-    />
+  <div class="bp-hatch" aria-hidden="true"></div>
+
+  <section class="bp-col">
+    <dl class="bp-spec">
+      <div><dt>Role</dt><dd>{project.role}</dd></div>
+      <div><dt>Timeline</dt><dd>{project.timeline}</dd></div>
+      <div class="bp-spec__wide"><dt>Outcome</dt><dd>{project.outcome}</dd></div>
+      <div class="bp-spec__wide">
+        <dt>Stack</dt>
+        <dd class="case-stack"><TechTags stack={project.stack} max={project.stack.length} /></dd>
+      </div>
+    </dl>
   </section>
 
-  <div class="shell divider"></div>
+  <div class="bp-hatch" aria-hidden="true"></div>
 
-  <section class="section shell article-shell">
-    <article class="article-prose" data-reveal>
+  <section class="bp-col">
+    <article class="article-prose bp-prose">
       <Content />
     </article>
-    <aside class="article-aside meta-panel" data-reveal>
-      <p class="eyebrow">Overview</p>
-      <ul class="plain-list muted">
-        <li><strong style="color:var(--text);">Role</strong><br />{project.role}</li>
-        <li><strong style="color:var(--text);">Timeline</strong><br />{project.timeline}</li>
-        <li><strong style="color:var(--text);">Outcome</strong><br />{project.outcome}</li>
-      </ul>
-      <div class="tag-list" style="margin-top:1.25rem;">
-        {project.stack.map((item) => (
-          <span class="tag">{item}</span>
-        ))}
-      </div>
-    </aside>
+    <nav class="case-nav bp-line-t" aria-label="Project navigation">
+      <a href="/projects/"><ArrowLeft aria-hidden="true" /> All projects</a>
+      <a href={`/projects/${next.slug}/`}>Next: {next.title} <ArrowRight aria-hidden="true" /></a>
+    </nav>
   </section>
+
+  <style>
+    .case-stack {
+      margin-top: 0.45rem !important;
+    }
+
+    .case-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding: 1rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .case-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .case-nav a:hover {
+      color: var(--text);
+    }
+
+    .case-nav :global(svg) {
+      width: 14px;
+      height: 14px;
+    }
+  </style>
 </SiteLayout>

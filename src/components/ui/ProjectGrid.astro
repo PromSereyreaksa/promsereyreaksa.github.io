@@ -1,0 +1,206 @@
+---
+/**
+ * Projects as a register: a two-column grid of cells sharing hairline borders.
+ * Each cell is fully clickable (stretched title link); the Source link sits above it.
+ */
+import { ArrowUpRight, Github } from 'lucide-react';
+import TechTags from '../TechTags.jsx';
+
+const { projects = [], start = 0, maxTags = 5 } = Astro.props;
+const pad = (n) => String(n).padStart(2, '0');
+---
+
+<ul class="register">
+  {projects.map((project, i) => (
+    <li class="cell">
+      <div class="cell__top">
+        <span class="cell__no">{pad(start + i + 1)}</span>
+        <span class="cell__year">{project.year}</span>
+      </div>
+
+      <h3 class="cell__title">
+        <a href={`/projects/${project.slug}/`}>{project.title}</a>
+        <ArrowUpRight className="cell__arrow" size={16} aria-hidden="true" />
+      </h3>
+      <p class="cell__role">{project.role}</p>
+      <p class="cell__summary">{project.summary}</p>
+
+      <div class="cell__foot">
+        <TechTags stack={project.stack} max={maxTags} />
+        {project.github ? (
+          <a class="cell__repo" href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} source on GitHub`}>
+            <Github size={13} aria-hidden="true" />
+            Source
+          </a>
+        ) : null}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .register {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 15.5rem;
+    padding: 1.1rem 1.25rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+  }
+
+  .cell:nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+
+  /* Last row: no bottom rule (the section/hatch below provides it). */
+  .cell:nth-last-child(1),
+  .cell:nth-last-child(2):nth-child(odd) {
+    border-bottom: 0;
+  }
+
+  .cell:hover {
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+  }
+
+  .cell__top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .cell__no {
+    transition: color var(--transition);
+  }
+
+  .cell:hover .cell__no {
+    color: var(--text);
+  }
+
+  .cell__title {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    color: var(--text);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .cell__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Stretch the title link over the whole cell. */
+  .cell__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .cell:hover .cell__title a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .cell__title :global(.cell__arrow) {
+    flex: 0 0 auto;
+    color: var(--muted);
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition:
+      opacity 200ms ease,
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cell:hover :global(.cell__arrow),
+  .cell:focus-within :global(.cell__arrow) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cell__role {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .cell__summary {
+    margin: 0.35rem 0 0;
+    color: var(--heading);
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+
+  .cell__foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    pointer-events: none;
+  }
+
+  .cell__foot :global(.tech-tags),
+  .cell__repo {
+    pointer-events: auto;
+  }
+
+  .cell__repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cell__repo:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 760px) {
+    .register {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cell {
+      min-height: 0;
+      padding-inline: 1rem;
+    }
+
+    .cell:nth-child(odd) {
+      border-right: 0;
+    }
+
+    .cell:nth-last-child(2):nth-child(odd) {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>

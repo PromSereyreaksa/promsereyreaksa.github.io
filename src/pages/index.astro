@@ -1,13 +1,31 @@
 ---
 import { loadPortfolioContent } from '../lib/portfolioContent.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import ContactIcon from '../components/ContactIcon.jsx';
-import TechTags from '../components/TechTags.jsx';
-import { Github } from 'lucide-react';
+import { Clock, CodeXml, Github, GraduationCap, Linkedin, Mail, MapPin, Send } from 'lucide-react';
+import ProjectGrid from '../components/ui/ProjectGrid.astro';
+import EducationList from '../components/ui/EducationList.astro';
+import IsoMonogram from '../components/ui/IsoMonogram.jsx';
+import HandNote from '../components/ui/HandNote.astro';
+import TextSwap from '../components/ui/TextSwap.jsx';
+import LineNav from '../components/ui/LineNav.jsx';
+import LocalTime from '../components/ui/LocalTime.jsx';
+import Greeting from '../components/ui/Greeting.jsx';
+import GitHubContributions from '../components/ui/GitHubContributions.jsx';
+import WorkExperience from '../components/ui/WorkExperience.jsx';
+import CopyButton from '../components/ui/CopyButton.jsx';
 
-const { siteData, projects, experience, education, contactMethods } = await loadPortfolioContent();
-const featuredProjects = projects.slice(0, 5);
-const remainingProjects = projects.slice(5);
+const { projects, experience, education, contactMethods } = await loadPortfolioContent();
+const featuredProjects = projects.slice(0, 4);
+const remainingProjects = projects.slice(4);
+const githubUsername = 'PromSereyreaksa';
+const contact = Object.fromEntries(contactMethods.map((method) => [method.icon, method]));
+
+const sections = [
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+];
 ---
 
 <SiteLayout
@@ -16,418 +34,234 @@ const remainingProjects = projects.slice(5);
   canonical="https://promsereyreaksa.dev/"
   currentPath="/"
 >
-  <section class="page-header shell">
-    <div class="hero-block" data-reveal>
-      <h1 class="hero-title">Prom Sereyreaksa</h1>
-      <p class="hero-role">
-        <span>Founder of</span>
-        <a class="hero-company" href="https://motify.video" target="_blank" rel="noreferrer">
-          <img src="/projects/motify-icon.png" alt="" width="22" height="22" />
-          Motify
-        </a>
-      </p>
-      <p class="hero-copy">
-        A developer based in Phnom Penh, Cambodia.
-      </p>
-    </div>
-  </section>
+  <LineNav client:idle items={sections} revealAfter="about" />
 
-  <div class="shell divider"></div>
-
-  <section class="section shell about-section">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">About</p>
+  <!-- Hero: dimension rule, isometric monogram, identity -->
+  <section class="hero" aria-label="Introduction">
+    <div class="bp-col bp-dim-row bp-line-b" aria-hidden="true">
+      <div class="bp-dim bp-dim-x"><span data-col-width>768</span></div>
     </div>
-    <div class="about-grid">
-      <div data-reveal>
-        <h2 class="section-title">{siteData.about.intro}</h2>
+
+    <div class="bp-col bp-stage">
+      <div class="bp-guides" aria-hidden="true"></div>
+      <IsoMonogram client:visible />
+    </div>
+
+    <div class="bp-col bp-profile">
+      <div class="bp-avatar">
+        <img
+          src="/avatar-320.webp"
+          srcset="/avatar-160.webp 160w, /avatar-320.webp 320w"
+          sizes="160px"
+          alt="Portrait of Prom Sereyreaksa"
+          width="160"
+          height="160"
+          fetchpriority="high"
+        />
+        <div class="bp-dim bp-dim-y" aria-hidden="true"><span>Ø160</span></div>
       </div>
-      <div class="about-copy" data-reveal>
-        <p>
-          Prom Sereyreaksa is a Cambodian software engineering student and the founder of Motify,
-          an AI video generator that turns a prompt into polished, on-brand motion graphics. He
-          works as a full-stack engineer across product, web, and AI.
-        </p>
-        <p>
-          He has worked with product teams including Anagata and has built independent software
-          projects across web development, cybersecurity, AI, and design systems.
-        </p>
-        <p>
-          "The first time I touched code, I was modding a game and changing how it worked. That
-          feeling of opening a system and making it do something new has stayed with me. These
-          days I put it into building a startup: finding a real problem, talking to the people
-          who have it, and shipping a product good enough that they actually want to use it."
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <div class="shell divider"></div>
-
-  <section class="section shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Education</p>
-    </div>
-    <div class="education-list">
-      {education.map((item) => (
-        <article class="education-row" data-reveal>
-          <span>{item.years}</span>
-          <div>
-            <h2>{item.degree}</h2>
-            <p>{item.school}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <div class="shell divider"></div>
-
-  <section class="section shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Projects</p>
-    </div>
-    <div class="project-list">
-      {featuredProjects.map((project) => (
-        <div class="project-row" data-reveal>
-          <a class="project-main-link" href={`/projects/${project.slug}/`}>
-            <div class="project-meta">
-              <div class="article-meta">
-                <span>{project.year}</span>
-                <span>{project.role}</span>
-              </div>
-            </div>
-            <h2 class="project-title">{project.title}</h2>
-            <div>
-              <p>{project.summary}</p>
-              <TechTags stack={project.stack} max={8} />
-            </div>
-          </a>
-          {project.github ? (
-            <a class="project-repo" href={project.github} target="_blank" rel="noreferrer">
-              <Github size={14} aria-hidden="true" />
-              GitHub
-            </a>
-          ) : null}
+      <div class="bp-id">
+        <div class="bp-id__name">
+          <h1>Prom Sereyreaksa</h1>
         </div>
-      ))}
-      {remainingProjects.length ? (
-        <details class="project-load-more">
-          <summary>Load more projects</summary>
-          <div class="project-list project-list--additional">
-            {remainingProjects.map((project) => (
-              <div class="project-row" data-reveal>
-                <a class="project-main-link" href={`/projects/${project.slug}/`}>
-                  <div class="project-meta">
-                    <div class="article-meta">
-                      <span>{project.year}</span>
-                      <span>{project.role}</span>
-                    </div>
-                  </div>
-                  <h2 class="project-title">{project.title}</h2>
-                  <div>
-                    <p>{project.summary}</p>
-                    <TechTags stack={project.stack} max={8} />
-                  </div>
-                </a>
-                {project.github ? (
-                  <a class="project-repo" href={project.github} target="_blank" rel="noreferrer">
-                    <Github size={14} aria-hidden="true" />
-                    GitHub
-                  </a>
-                ) : null}
-              </div>
-            ))}
+        <p class="bp-id__tag">
+          Building
+          <TextSwap client:visible items={['AI video tools.', 'full-stack products.', 'security tooling.', 'design systems.']} />
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bp-hatch">
+    <span class="bp-dim bp-dim-side" aria-hidden="true">32</span>
+  </div>
+
+  <!-- Info rows -->
+  <section class="bp-col" id="contact" aria-label="Details and contact">
+    <div class="bp-info">
+      <div class="bp-info__col">
+        <div class="bp-info__item">
+          <span class="bp-icon-box"><CodeXml aria-hidden="true" /></span>
+          <span>Founder <a href="https://motify.video" target="_blank" rel="noreferrer">@Motify</a></span>
+        </div>
+        <div class="bp-info__item">
+          <span class="bp-icon-box"><MapPin aria-hidden="true" /></span>
+          <span>Phnom Penh, Cambodia</span>
+        </div>
+        {contact.mail ? (
+          <div class="bp-info__item">
+            <span class="bp-icon-box"><Mail aria-hidden="true" /></span>
+            <span class="bp-info__email">
+              <a href={contact.mail.href}>{contact.mail.value}</a>
+              <CopyButton client:visible value={contact.mail.value} label="Copy email address" />
+            </span>
           </div>
-        </details>
-      ) : null}
+        ) : null}
+      </div>
+      <div class="bp-info__col">
+        <div class="bp-info__item">
+          <span class="bp-icon-box"><Clock aria-hidden="true" /></span>
+          <LocalTime client:load timeZone="Asia/Phnom_Penh" />
+        </div>
+        <div class="bp-info__item">
+          <span class="bp-icon-box"><GraduationCap aria-hidden="true" /></span>
+          <span>Software Engineering @CADT</span>
+        </div>
+        <div class="bp-info__item">
+          <span class="bp-icon-box"><span class="status-pill__dot" aria-hidden="true"></span></span>
+          <span class="shimmer-text">Open for freelance work</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bp-pad bp-line-t">
+      <HandNote side="left" arrow="down-right" top="-0.4rem">follow me</HandNote>
+      <nav class="bp-social" aria-label="Social profiles">
+        {contact.github ? (
+          <a href={contact.github.href} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github aria-hidden="true" /></a>
+        ) : null}
+        {contact.linkedin ? (
+          <a href={contact.linkedin.href} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin aria-hidden="true" /></a>
+        ) : null}
+        {contact.send ? (
+          <a href={contact.send.href} target="_blank" rel="noreferrer" aria-label="Telegram" title="Telegram"><Send aria-hidden="true" /></a>
+        ) : null}
+      </nav>
+    </div>
+
+    <div class="bp-pad bp-line-t">
+      <GitHubContributions client:visible username={githubUsername} />
     </div>
   </section>
 
-  <div class="shell divider"></div>
+  <div class="bp-hatch"></div>
 
-  <section class="section shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Experience</p>
+  <!-- About -->
+  <section class="bp-col" id="about">
+    <div class="bp-line-b">
+      <Greeting client:load />
     </div>
-    <div class="article-list">
-      {experience.map((item) => (
-        <article class="article-row" data-reveal>
-          <div class="article-meta">
-            <span>{item.time}</span>
-          </div>
-          <h2>{item.title}</h2>
-          <p>{item.organization}</p>
-        </article>
-      ))}
+    <ul class="bp-bullets">
+      <li>
+        I'm a software engineering student at CADT and the founder of
+        <a href="https://motify.video" target="_blank" rel="noreferrer">Motify</a>, an AI video
+        generator that turns a prompt into polished, on-brand motion graphics.
+      </li>
+      <li>
+        I work as a full-stack engineer across product, web, and AI, and have shipped with teams
+        like Anagata.
+      </li>
+      <li>
+        I led <a href="/projects/aurea/">AUREA</a> through the ACTSmart incubator to 130+
+        registered users, and built <a href="/projects/leakscope/">LeakScope</a>, an external
+        security scanner for web apps.
+      </li>
+      <li>
+        I got into code by modding games. I still like opening up a system and making it do
+        something new.
+      </li>
+    </ul>
+  </section>
+
+  <div class="bp-hatch"></div>
+
+  <!-- Projects -->
+  <section class="bp-col" id="projects">
+    <div class="bp-line-b">
+      <h2 class="bp-title">Projects<sup>({projects.length})</sup></h2>
+    </div>
+    <ProjectGrid projects={featuredProjects} />
+    {remainingProjects.length ? (
+      <details class="more-projects">
+        <summary>Show {remainingProjects.length} more</summary>
+        <ProjectGrid projects={remainingProjects} start={featuredProjects.length} />
+      </details>
+    ) : null}
+    <a class="all-link" href="/projects/">All projects →</a>
+  </section>
+
+  <div class="bp-hatch"></div>
+
+  <!-- Experience -->
+  <section class="bp-col" id="experience">
+    <div class="bp-line-b">
+      <h2 class="bp-title">Experience</h2>
+    </div>
+    <div class="experience-wrap">
+      <WorkExperience client:visible items={experience} />
     </div>
   </section>
 
-  <div class="shell divider"></div>
+  <div class="bp-hatch"></div>
 
-  <section class="section shell">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Contact</p>
+  <!-- Education -->
+  <section class="bp-col" id="education">
+    <div class="bp-line-b">
+      <h2 class="bp-title">Education</h2>
     </div>
-    <div class="contact-strip" data-reveal>
-      {contactMethods.map((method) => (
-        <a href={method.href} class="contact-item">
-          <span class="contact-icon"><ContactIcon name={method.icon} /></span>
-          <span>{method.label}</span>
-        </a>
-      ))}
-    </div>
+    <EducationList items={education} />
   </section>
+
+  <script>
+    // Live column width for the dimension rule above the illustration.
+    const label = document.querySelector('[data-col-width]');
+    const col = label?.closest('.bp-col');
+    if (label && col) {
+      new ResizeObserver(([entry]) => {
+        label.textContent = String(Math.round(entry.borderBoxSize?.[0]?.inlineSize ?? col.offsetWidth));
+      }).observe(col);
+    }
+  </script>
 
   <style>
-    .hero-block {
-      max-width: 42rem;
+    .hero {
+      position: relative;
     }
 
-    .hero-title {
-      color: var(--text);
-      font-weight: 750;
-    }
-
-    .hero-role {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin: 0.65rem 0 0;
-      color: var(--muted);
-      font-family: 'Inter Tight', 'Inter', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 400;
-      line-height: 1.05;
-    }
-
-    .hero-role img {
-      flex: 0 0 auto;
-    }
-
-    .hero-company {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: var(--text);
-      font-weight: 500;
-      text-decoration: underline;
-      text-decoration-color: var(--text);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.22em;
-    }
-
-    .hero-company img {
-      border-radius: 5px;
-    }
-
-    .hero-company:hover {
-      text-decoration-thickness: 2px;
-    }
-
-    .company-line {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .company-line img {
-      flex: 0 0 auto;
-    }
-
-    .article-list {
-      display: grid;
-      gap: 1.15rem;
-    }
-
-    .about-grid,
-    .education-row {
-      display: grid;
-      grid-template-columns: minmax(12rem, 0.42fr) minmax(0, 0.58fr);
-      gap: 1rem 2rem;
-    }
-
-    .about-copy {
-      display: grid;
-      gap: 0.8rem;
-      color: var(--muted);
-    }
-
-    .about-copy p {
+    main > :global(.bp-hatch) {
       margin: 0;
     }
 
-    .about-stats {
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .bp-stage {
+      --guide-x: 9rem;
+      --guide-y: 52%;
     }
 
-    .education-list {
-      display: grid;
-      gap: 0;
+    section[id] {
+      scroll-margin-top: 4.5rem;
     }
 
-    .education-row {
-      padding: 1.2rem 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .education-row > span,
-    .education-row p {
+    .bp-id__tag {
       margin: 0;
-      color: var(--muted);
     }
 
-    .education-row h2 {
-      font-size: 1.35rem;
-      font-weight: 550;
-      line-height: 1.15;
-    }
-
-    .project-list {
-      display: grid;
-      gap: 0;
-    }
-
-    .project-row {
-      display: grid;
-      gap: 0.65rem;
-      padding: 1.35rem 0;
+    /* Projects */
+    .more-projects {
       border-top: 1px solid var(--border);
     }
 
-    .project-main-link {
-      display: grid;
-      grid-template-columns: minmax(10rem, 0.22fr) minmax(11rem, 0.24fr) minmax(0, 0.54fr);
-      gap: 1rem 2rem;
-      min-width: 0;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .project-meta {
-      min-width: 0;
-    }
-
-    .project-repo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      width: fit-content;
-      margin-left: auto;
+    .more-projects summary,
+    .all-link {
+      display: block;
+      padding: 0.9rem 1.25rem;
       color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
       text-decoration: none;
-    }
-
-    .project-repo:hover {
-      color: var(--text);
-    }
-
-    .project-list--additional {
-      margin-top: 0.75rem;
-    }
-
-    .project-load-more {
-      margin-top: 1rem;
-    }
-
-    .project-load-more summary {
-      width: fit-content;
       cursor: pointer;
-      color: var(--muted);
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
     }
 
-    .project-load-more[open] > summary {
+    .more-projects summary:hover,
+    .all-link:hover {
+      color: var(--text);
+    }
+
+    .more-projects[open] > summary {
       display: none;
     }
 
-    .article-row {
-      display: grid;
-      gap: 0.4rem;
-      padding-top: 1rem;
+    .all-link {
       border-top: 1px solid var(--border);
-      text-decoration: none;
-    }
-
-    .article-row h2 {
-      font-size: 1.55rem;
-      font-weight: 550;
-      line-height: 1.08;
-    }
-
-    .project-title {
-      font-size: 1.55rem;
-      font-weight: 550;
-      line-height: 1.1;
-      margin: 0;
-    }
-
-    .article-row p,
-    .project-main-link p {
-      margin: 0;
-      max-width: 44rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    .article-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem 1rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .contact-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 1.25rem;
-      padding-top: 0.3rem;
-    }
-
-    .contact-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-    }
-
-    .contact-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .contact-icon :global(svg) {
-      width: 16px;
-      height: 16px;
-    }
-
-    @media (max-width: 760px) {
-      .about-grid,
-      .education-row {
-        grid-template-columns: 1fr;
-        gap: 0.6rem;
-      }
-
-      .project-main-link {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-      }
-
-      .article-row h2,
-      .project-title {
-        font-size: 1.3rem;
-      }
     }
   </style>
 </SiteLayout>

@@ -1,0 +1,19 @@
+---
+/** Flat pixel version of the "PS" monogram, used as the header logo. */
+import { MONOGRAM_BLOCKS, MONOGRAM_SIZE } from './monogram.js';
+
+const { size = 26 } = Astro.props;
+const unit = 4;
+---
+
+<svg
+  class="brand-mark"
+  viewBox={`0 0 ${MONOGRAM_SIZE.cols * unit} ${MONOGRAM_SIZE.rows * unit}`}
+  height={size * (MONOGRAM_SIZE.rows / MONOGRAM_SIZE.cols)}
+  width={size}
+  aria-hidden="true"
+>
+  {MONOGRAM_BLOCKS.map((b) => (
+    <rect x={b.u * unit} y={b.v * unit} width={b.w * unit} height={b.d * unit} fill="currentColor" />
+  ))}
+</svg>

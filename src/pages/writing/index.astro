@@ -1,6 +1,7 @@
 ---
 import { loadPortfolioContent } from '../../lib/portfolioContent.js';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHead from '../../components/ui/PageHead.astro';
 
 const { writing } = await loadPortfolioContent();
 ---
@@ -11,47 +12,64 @@ const { writing } = await loadPortfolioContent();
   canonical="https://promsereyreaksa.dev/writing/"
   currentPath="/writing/"
 >
-  <section class="page-header shell">
-    <div data-reveal>
-      <p class="eyebrow">Writing</p>
-      <h1 class="page-title">Notes on systems, interfaces, and clarity.</h1>
-      <p class="page-lead">
-        Short essays on product work, security-minded engineering, and what good software tends to
-        have in common.
-      </p>
-    </div>
-  </section>
+  <PageHead
+    currentPath="/writing/"
+    path={[{ label: 'writing' }]}
+    title="Notes on systems, interfaces, and clarity."
+    lead="Short essays on product work, security-minded engineering, and what good software tends to have in common."
+  />
 
-  <div class="shell divider"></div>
-
-  <section class="section shell">
-    <div class="writing-list">
-      {writing.map((post) => (
-        <a class="writing-row" href={`/writing/${post.slug}`} data-reveal>
-          <div class="meta-row">
-            <span>{post.date}</span>
-            <span>{post.category}</span>
-          </div>
-          <h2 style="margin-top:0.75rem;font-size:1.5rem;line-height:1.08;">{post.title}</h2>
-          <p class="section-copy" style="margin-top:0.6rem;">{post.summary}</p>
-          <p style="margin:0.9rem 0 0;color:var(--muted);font-size:0.92rem;">{post.readTime}</p>
-        </a>
-      ))}
-    </div>
+  <section class="bp-col">
+    {writing.map((post) => (
+      <a class="writing-row" href={`/writing/${post.slug}/`}>
+        <span class="writing-meta">{post.date} · {post.category} · {post.readTime}</span>
+        <h2>{post.title}</h2>
+        <p>{post.summary}</p>
+      </a>
+    ))}
   </section>
 
   <style>
-    .writing-list {
-      display: grid;
-      gap: 1.4rem;
-    }
-
     .writing-row {
       display: grid;
-      gap: 0;
-      padding-top: 1.15rem;
-      border-top: 1px solid var(--border);
+      gap: 0.35rem;
+      padding: 1.25rem;
+      color: inherit;
       text-decoration: none;
+      transition: background var(--transition);
+    }
+
+    .writing-row + .writing-row {
+      border-top: 1px dashed var(--border);
+    }
+
+    .writing-row:hover {
+      background: color-mix(in srgb, var(--text) 2.5%, transparent);
+    }
+
+    .writing-row:hover h2 {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    .writing-meta {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .writing-row h2 {
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .writing-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
   </style>
 </SiteLayout>

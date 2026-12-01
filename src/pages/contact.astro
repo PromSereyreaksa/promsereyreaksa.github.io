@@ -1,7 +1,11 @@
 ---
 import { loadPortfolioContent } from '../lib/portfolioContent.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHead from '../components/ui/PageHead.astro';
 import ContactIcon from '../components/ContactIcon.jsx';
+import CopyButton from '../components/ui/CopyButton.jsx';
+import LocalTime from '../components/ui/LocalTime.jsx';
+import { Clock, MessageSquare } from 'lucide-react';
 
 const { contactMethods } = await loadPortfolioContent();
 ---
@@ -12,89 +16,69 @@ const { contactMethods } = await loadPortfolioContent();
   canonical="https://promsereyreaksa.dev/contact/"
   currentPath="/contact/"
 >
-  <section class="page-header shell split">
-    <div data-reveal>
-      <p class="eyebrow">Contact</p>
-      <h1 class="page-title">Let’s build something useful together.</h1>
-      <p class="page-lead">
-        I am open to internships, freelance projects, collaborations, and product conversations.
-        If the work needs care, structure, and strong execution, I’m interested.
-      </p>
-    </div>
-    <div class="contact-note" data-reveal>
-      <p>Usually available for replies within a day.</p>
-      <p>Best first contact: email.</p>
-    </div>
-  </section>
+  <PageHead
+    currentPath="/contact/"
+    path={[{ label: 'contact' }]}
+    title="Let’s build something useful together."
+    lead="I am open to internships, freelance projects, collaborations, and product conversations. If the work needs care, structure, and strong execution, I’m interested."
+  />
 
-  <div class="shell divider"></div>
-
-  <section class="section shell">
-    <div class="contact-grid">
+  <section class="bp-col">
+    <div class="contact-rows">
       {contactMethods.map((method) => (
-        <a class="contact-line" href={method.href} data-reveal>
-          <strong class="contact-label">
-            <span class="contact-glyph"><ContactIcon name={method.icon} /></span>
-            {method.label}
-          </strong>
-          <span>{method.value}</span>
-        </a>
+        <div class="bp-info__item contact-row">
+          <span class="bp-icon-box"><ContactIcon name={method.icon} /></span>
+          <span class="contact-row__label">{method.label}</span>
+          <span class="contact-row__value">
+            <a href={method.href} target={method.icon === 'mail' ? undefined : '_blank'} rel="noreferrer">{method.value}</a>
+            {method.icon === 'mail' ? <CopyButton client:visible value={method.value} label="Copy email address" /> : null}
+          </span>
+        </div>
       ))}
+    </div>
+
+    <div class="contact-rows bp-line-t">
+      <div class="bp-info__item">
+        <span class="bp-icon-box"><Clock aria-hidden="true" /></span>
+        <span class="contact-row__label">Local time</span>
+        <LocalTime client:load timeZone="Asia/Phnom_Penh" />
+      </div>
+      <div class="bp-info__item">
+        <span class="bp-icon-box"><MessageSquare aria-hidden="true" /></span>
+        <span class="contact-row__label">Replies</span>
+        <span>Usually within a day. Email is best.</span>
+      </div>
     </div>
   </section>
 
   <style>
-    .contact-note {
-      color: var(--muted);
+    .contact-rows {
       display: grid;
-      gap: 0.2rem;
-      align-self: end;
+      gap: 0.85rem;
+      padding: 1.25rem;
     }
 
-    .contact-note p {
-      margin: 0;
-    }
-
-    .contact-grid {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .contact-line {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      text-decoration: none;
-    }
-
-    .contact-line span {
+    .contact-row__label {
+      flex: 0 0 auto;
+      width: 6.5rem;
       color: var(--muted);
     }
 
-    .contact-label {
-      display: inline-flex;
+    .contact-row__value {
+      display: inline-flex !important;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      overflow: visible !important;
     }
 
-    .contact-glyph {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
-    }
-
-    .contact-glyph :global(svg) {
-      width: 16px;
-      height: 16px;
+    .contact-row__value a {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     @media (max-width: 760px) {
-      .contact-line {
-        grid-template-columns: 1fr;
-        gap: 0.25rem;
+      .contact-row__label {
+        display: none;
       }
     }
   </style>

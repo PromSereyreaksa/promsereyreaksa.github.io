@@ -1,0 +1,156 @@
+---
+/**
+ * Footer styled as an engineering drawing's title block. The revision is the build date,
+ * so it updates on every deploy.
+ */
+import BrandMark from './BrandMark.astro';
+import { sheetFor } from '../../lib/sheets.js';
+
+const { currentPath = '/' } = Astro.props;
+const sheet = sheetFor(currentPath);
+const built = new Date();
+const rev = `${built.getFullYear()}.${String(built.getMonth() + 1).padStart(2, '0')}.${String(built.getDate()).padStart(2, '0')}`;
+---
+
+<div class="bp-col title-block">
+  <div class="tb-cell tb-brand">
+    <BrandMark size={34} />
+    <div>
+      <strong>Prom Sereyreaksa</strong>
+      <span>Software engineer · Founder of Motify</span>
+    </div>
+  </div>
+  <dl class="tb-grid">
+    <div class="tb-cell"><dt>Drawn by</dt><dd>P. Sereyreaksa</dd></div>
+    <div class="tb-cell"><dt>Rev</dt><dd><time datetime={built.toISOString()}>{rev}</time></dd></div>
+    <div class="tb-cell"><dt>Sheet</dt><dd>{sheet.number} / {sheet.total} · {sheet.name}</dd></div>
+    <div class="tb-cell"><dt>Location</dt><dd>Phnom Penh, KH</dd></div>
+    <div class="tb-cell"><dt>Scale</dt><dd>1 : 1</dd></div>
+    <div class="tb-cell"><dt>Status</dt><dd><span class="shimmer-text">Open for freelance</span></dd></div>
+  </dl>
+  <div class="tb-cell tb-foot">
+    <span>© {built.getFullYear()} Prom Sereyreaksa</span>
+    <span>Built with Astro · Set in Geist</span>
+  </div>
+</div>
+
+<style>
+  .title-block {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+    font-family: var(--font-mono);
+  }
+
+  .tb-cell {
+    padding: 0.7rem 0.85rem;
+  }
+
+  .tb-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    border-right: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .tb-brand strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .tb-brand span {
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  .tb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .tb-grid .tb-cell {
+    border-left: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tb-grid .tb-cell:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .tb-grid .tb-cell:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+
+  .tb-grid dt {
+    color: var(--muted);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .tb-grid dd {
+    margin: 0.15rem 0 0;
+    color: var(--text);
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .tb-foot {
+    position: relative;
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  .tb-foot::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 1px;
+    margin-left: -50vw;
+    background: var(--border);
+  }
+
+  @media (max-width: 760px) {
+    .title-block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-brand {
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tb-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tb-grid .tb-cell,
+    .tb-grid .tb-cell:nth-child(3n + 1),
+    .tb-grid .tb-cell:nth-last-child(-n + 3) {
+      border-left: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tb-grid .tb-cell:nth-child(2n) {
+      border-left: 1px solid var(--border);
+    }
+
+    .tb-grid .tb-cell:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .tb-foot {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+  }
+</style>
