@@ -4,8 +4,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageHead from '../components/ui/PageHead.astro';
 import ContactIcon from '../components/ContactIcon.jsx';
 import CopyButton from '../components/ui/CopyButton.jsx';
-import LocalTime from '../components/ui/LocalTime.jsx';
-import { Clock, MessageSquare } from 'lucide-react';
+import { MessageSquare } from 'lucide-react';
 
 const { contactMethods } = await loadPortfolioContent();
 ---
@@ -38,11 +37,6 @@ const { contactMethods } = await loadPortfolioContent();
     </div>
 
     <div class="contact-rows bp-line-t">
-      <div class="bp-info__item">
-        <span class="bp-icon-box"><Clock aria-hidden="true" /></span>
-        <span class="contact-row__label">Local time</span>
-        <LocalTime client:load timeZone="Asia/Phnom_Penh" />
-      </div>
       <div class="bp-info__item">
         <span class="bp-icon-box"><MessageSquare aria-hidden="true" /></span>
         <span class="contact-row__label">Replies</span>

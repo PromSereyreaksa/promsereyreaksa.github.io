@@ -1,14 +1,13 @@
 ---
 import { loadPortfolioContent } from '../lib/portfolioContent.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { Clock, CodeXml, Github, GraduationCap, Linkedin, Mail, MapPin, Send } from 'lucide-react';
+import { CodeXml, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import ProjectGrid from '../components/ui/ProjectGrid.astro';
 import EducationList from '../components/ui/EducationList.astro';
 import IsoMonogram from '../components/ui/IsoMonogram.jsx';
 import HandNote from '../components/ui/HandNote.astro';
 import TextSwap from '../components/ui/TextSwap.jsx';
 import LineNav from '../components/ui/LineNav.jsx';
-import LocalTime from '../components/ui/LocalTime.jsx';
 import Greeting from '../components/ui/Greeting.jsx';
 import GitHubContributions from '../components/ui/GitHubContributions.jsx';
 import WorkExperience from '../components/ui/WorkExperience.jsx';
@@ -53,7 +52,7 @@ const sections = [
           src="/avatar-320.webp"
           srcset="/avatar-160.webp 160w, /avatar-320.webp 320w"
           sizes="160px"
-          alt="Portrait of Prom Sereyreaksa"
+          alt="Prom Sereyreaksa's avatar"
           width="160"
           height="160"
           fetchpriority="high"
@@ -81,10 +80,6 @@ const sections = [
     <div class="bp-info">
       <div class="bp-info__col">
         <div class="bp-info__item">
-          <span class="bp-icon-box"><CodeXml aria-hidden="true" /></span>
-          <span>Founder <a href="https://motify.video" target="_blank" rel="noreferrer">@Motify</a></span>
-        </div>
-        <div class="bp-info__item">
           <span class="bp-icon-box"><MapPin aria-hidden="true" /></span>
           <span>Phnom Penh, Cambodia</span>
         </div>
@@ -100,12 +95,8 @@ const sections = [
       </div>
       <div class="bp-info__col">
         <div class="bp-info__item">
-          <span class="bp-icon-box"><Clock aria-hidden="true" /></span>
-          <LocalTime client:load timeZone="Asia/Phnom_Penh" />
-        </div>
-        <div class="bp-info__item">
-          <span class="bp-icon-box"><GraduationCap aria-hidden="true" /></span>
-          <span>Software Engineering @CADT</span>
+          <span class="bp-icon-box"><CodeXml aria-hidden="true" /></span>
+          <span>Fullstack Developer <a href="https://rexform.org/" target="_blank" rel="noreferrer">@ REXFORM</a></span>
         </div>
         <div class="bp-info__item">
           <span class="bp-icon-box"><span class="status-pill__dot" aria-hidden="true"></span></span>
@@ -142,14 +133,14 @@ const sections = [
       <Greeting client:load />
     </div>
     <ul class="bp-bullets">
+      <li>I currently work as a fullstack developer <a href="https://rexform.org/" target="_blank" rel="noreferrer">@ REXFORM</a>.</li>
       <li>
         I'm a software engineering student at CADT and the founder of
         <a href="https://motify.video" target="_blank" rel="noreferrer">Motify</a>, an AI video
         generator that turns a prompt into polished, on-brand motion graphics.
       </li>
       <li>
-        I work as a full-stack engineer across product, web, and AI, and have shipped with teams
-        like Anagata.
+        I work across product, web, and AI, and have shipped with teams like Anagata.
       </li>
       <li>
         I led <a href="/projects/aurea/">AUREA</a> through the ACTSmart incubator to 130+
