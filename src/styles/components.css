@@ -1081,10 +1081,6 @@
   overflow: visible;
 }
 
-.local-time__rel {
-  color: var(--muted);
-}
-
 .bp-social {
   display: flex;
   gap: 0.6rem;

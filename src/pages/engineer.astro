@@ -5,7 +5,7 @@ import SimpleLayout from '../layouts/SimpleLayout.astro';
 const { siteData, experience, projects, contactMethods } = await loadPortfolioContent();
 const highlights = [
   'Computer Science student at CADT',
-  'Founder of Motify',
+  'Fullstack Developer <a href="https://rexform.org/" target="_blank" rel="noreferrer">@ REXFORM</a>',
   'Building practical products with strong UX',
 ];
 ---
@@ -32,7 +32,7 @@ const highlights = [
         <div class="panel">
           <p class="panel-label">Now</p>
           <ul>
-            {highlights.map((item) => <li>{item}</li>)}
+            {highlights.map((item) => <li set:html={item} />)}
           </ul>
         </div>
         <div class="panel">

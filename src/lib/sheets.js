@@ -1,6 +1,6 @@
 /**
  * Each top-level page is a "sheet" in the drawing set; used by the page headers
- * and the footer title block ("SHEET 02 / 06").
+ * ("SHEET 02 / 06").
  */
 export const SHEETS = [
   { path: '/', name: 'Index' },

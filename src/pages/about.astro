@@ -25,7 +25,7 @@ const [leadParagraph, ...paragraphs] = siteData.about.paragraphs;
       <figcaption>FIG. A · 640 × 640</figcaption>
     </figure>
     <div class="about-copy">
-      {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {paragraphs.map((paragraph) => <p set:html={paragraph} />)}
       <p class="about-quote">I care about how software behaves, how it reads, and how people move through it.</p>
     </div>
   </section>
